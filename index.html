@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#171411" />
+    <meta
+      name="description"
+      content="Cámara del Tiempo: experimenta con Daguerrotipo, Calotipo, Cianotipia y Heliografía directamente desde tu celular."
+    />
+    <title>Cámara del Tiempo — Procesos fotográficos históricos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23171411'/%3E%3Crect x='6' y='6' width='52' height='52' rx='6' fill='none' stroke='%23C69B4B' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23C69B4B' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23C69B4B'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- 1. INDEX: Sala de procesos -->
+      <main id="view-index" class="view view-index is-active" aria-label="Selección de proceso fotográfico">
+        <header class="museum-header">
+          <div class="museum-crest" aria-hidden="true">
+            <span class="crest-line"></span>
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <circle cx="14" cy="14" r="10.5" stroke="currentColor" stroke-width="1.3" />
+              <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.3" />
+              <circle cx="14" cy="14" r="1.5" fill="currentColor" />
+            </svg>
+            <span class="crest-line"></span>
+          </div>
+          <h1 class="museum-title">Cámara del Tiempo</h1>
+          <p class="museum-lead">
+            Elige un proceso fotográfico del siglo XIX para abrir la cámara y experimentar sus virtudes y límites.
+          </p>
+        </header>
+
+        <section id="method-grid" class="method-grid" aria-label="Procesos disponibles">
+          <!-- Renderizado dinámicamente desde src/main.ts -->
+        </section>
+
+        <footer class="museum-footer">
+          <p>
+            Laboratorio de iniciación a la fotografía. Las imágenes se procesan en tu dispositivo y no se envían a ningún servidor.
+          </p>
+          <p class="footer-copyright">
+            Ikaruslabs(c) 2027<br />
+            Todos los derechos reservados
+          </p>
+        </footer>
+      </main>
+
+      <!-- 2. VISOR DE CÁMARA -->
+      <section id="view-camera" class="view view-camera" aria-label="Visor de cámara" hidden>
+        <header class="camera-topbar">
+          <button type="button" id="btn-back-index" class="icon-btn" aria-label="Volver a los procesos">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span>Procesos</span>
+          </button>
+
+          <div class="camera-heading">
+            <h2 id="camera-method-name" class="camera-method-name">Daguerrotipo</h2>
+            <span id="camera-method-hint" class="camera-method-hint">Exposición 20 s</span>
+          </div>
+
+          <div class="camera-topbar-actions">
+            <button type="button" id="btn-camera-info" class="icon-btn icon-only" aria-label="Ver ficha histórica y técnica" title="Ficha histórica">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M12 11v5" />
+                <circle cx="12" cy="7.5" r="0.8" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+            <button type="button" id="btn-flip-camera" class="icon-btn icon-only" aria-label="Cambiar entre cámara trasera y frontal" title="Cambiar cámara">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 7h-3.2l-1.5-2h-6.6L7.2 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+                <path d="M9.5 13.5a2.8 2.8 0 0 1 4.8-1.9l.7.7" />
+                <path d="M15 10.3v2h-2" />
+                <path d="M14.5 14.5a2.8 2.8 0 0 1-4.8 1.9l-.7-.7" />
+                <path d="M9 17.7v-2h2" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="viewfinder-stage">
+          <div class="viewfinder-frame">
+            <video id="camera-video" playsinline muted autoplay class="sr-video"></video>
+            <canvas id="camera-canvas" class="camera-canvas"></canvas>
+
+            <!-- Marcas sutiles de enfoque del visor -->
+            <div class="viewfinder-reticle" aria-hidden="true">
+              <span class="corner corner-tl"></span>
+              <span class="corner corner-tr"></span>
+              <span class="corner corner-bl"></span>
+              <span class="corner corner-br"></span>
+            </div>
+
+            <!-- Indicador de exposición en vivo (20 s / 13 s / 30 s) -->
+            <div id="exposure-overlay" class="exposure-overlay" hidden aria-live="polite">
+              <div class="exposure-pill">
+                <span class="exposure-dot"></span>
+                <span id="exposure-status-text">Mantén firme · 20.0 s</span>
+              </div>
+              <div class="exposure-bar-track">
+                <div id="exposure-bar-fill" class="exposure-bar-fill"></div>
+              </div>
+            </div>
+
+            <!-- Estado cuando no hay cámara o falta permiso -->
+            <div id="camera-fallback" class="camera-fallback" hidden>
+              <p id="camera-fallback-title" class="fallback-title">Cámara no disponible</p>
+              <p id="camera-fallback-desc" class="fallback-desc">
+                Activa el permiso de cámara en tu navegador o selecciona una imagen de tu dispositivo para probar este proceso.
+              </p>
+              <div class="fallback-actions">
+                <button type="button" id="btn-retry-camera" class="btn-secondary">Reintentar cámara</button>
+                <button type="button" id="btn-fallback-upload" class="btn-brass">Subir imagen</button>
+              </div>
+            </div>
+          </div>
+
+          <p id="camera-live-note" class="camera-live-note"></p>
+        </div>
+
+        <footer class="camera-controls">
+          <button type="button" id="btn-upload-photo" class="control-side-btn">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="8.5" cy="9.5" r="1.5" />
+              <path d="M21 15l-4.5-4.5L7 20" />
+            </svg>
+            <span>Subir foto</span>
+          </button>
+
+          <button type="button" id="btn-shutter" class="shutter-btn" aria-label="Tomar fotografía">
+            <svg class="shutter-ring" viewBox="0 0 84 84" aria-hidden="true">
+              <circle class="shutter-ring-track" cx="42" cy="42" r="38" />
+              <circle id="shutter-ring-progress" class="shutter-ring-progress" cx="42" cy="42" r="38" />
+            </svg>
+            <span class="shutter-core"></span>
+          </button>
+
+          <div class="control-side-spacer" aria-hidden="true"></div>
+        </footer>
+      </section>
+
+      <!-- 3. RESULTADO / MESA DE REVELADO -->
+      <section id="view-result" class="view view-result" aria-label="Resultado de la fotografía" hidden>
+        <header class="camera-topbar">
+          <button type="button" id="btn-result-index" class="icon-btn" aria-label="Volver a los procesos">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span>Procesos</span>
+          </button>
+
+          <div class="camera-heading">
+            <h2 id="result-method-name" class="camera-method-name">Calotipo</h2>
+            <span id="result-stage-label" class="camera-method-hint">Resultado final</span>
+          </div>
+
+          <button type="button" id="btn-result-info" class="icon-btn icon-only" aria-label="Ver ficha histórica y técnica" title="Ficha histórica">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M12 11v5" />
+              <circle cx="12" cy="7.5" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="result-stage">
+          <div class="result-frame-wrap">
+            <img id="result-image" class="result-image" alt="Fotografía capturada" />
+
+            <!-- Capa progresiva de exposición del Calotipo (negativo -> positivo real) -->
+            <img
+              id="calotype-positive-layer"
+              class="calotype-positive-layer"
+              alt=""
+              aria-hidden="true"
+              hidden
+            />
+            <div id="calotype-exposure-wash" class="calotype-exposure-wash" hidden aria-hidden="true"></div>
+
+            <!-- Escenario de montaje en marco dorado metálico del Daguerrotipo al exportar -->
+            <div id="dag-mount-stage" class="dag-mount-stage" hidden aria-hidden="true">
+              <img id="dag-plate-layer" class="dag-plate-layer" alt="" />
+              <img id="dag-frame-layer" class="dag-frame-layer" alt="" />
+              <div class="dag-gleam-layer"></div>
+            </div>
+
+            <!-- Etiqueta de progreso durante animaciones de revelado o montaje -->
+            <div id="stage-status-badge" class="stage-status-badge" hidden aria-live="polite">
+              <span class="stage-status-dot"></span>
+              <span id="stage-status-text">Revelando copia...</span>
+            </div>
+          </div>
+
+          <!-- Controles exclusivos del Calotipo (Negativo -> Positivo) -->
+          <div id="calotype-panel" class="calotype-panel" hidden>
+            <p id="calotype-status-copy" class="calotype-copy">
+              El calotipo captura primero un negativo en papel. Pásalo a positivo para revelar la imagen final.
+            </p>
+            <div class="calotype-actions">
+              <button type="button" id="btn-develop-calotype" class="btn-brass btn-wide">
+                Positivar fotografía
+              </button>
+              <div id="calotype-toggle" class="calotype-toggle" hidden role="group" aria-label="Alternar negativo y positivo">
+                <button type="button" id="btn-view-negative" class="toggle-pill">Negativo</button>
+                <button type="button" id="btn-view-positive" class="toggle-pill is-selected">Positivo</button>
+              </div>
+            </div>
+          </div>
+
+          <p id="result-caption" class="result-caption"></p>
+        </div>
+
+        <footer class="result-footer">
+          <button type="button" id="btn-retake" class="btn-secondary">
+            Repetir foto
+          </button>
+          <button type="button" id="btn-download" class="btn-brass">
+            Descargar foto
+          </button>
+        </footer>
+      </section>
+
+      <!-- MODAL: FICHA HISTÓRICA Y TÉCNICA -->
+      <div id="modal-info" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <article class="museum-sheet">
+          <header class="sheet-header">
+            <div>
+              <span id="modal-year" class="sheet-year">1839</span>
+              <h2 id="modal-title" class="sheet-title">Daguerrotipo</h2>
+              <p id="modal-inventor" class="sheet-inventor">Louis-Jacques-Mandé Daguerre</p>
+            </div>
+            <button type="button" id="btn-close-modal" class="sheet-close" aria-label="Cerrar ficha">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </header>
+
+          <div class="sheet-body">
+            <p id="modal-history" class="sheet-history"></p>
+
+            <div class="sheet-columns">
+              <div class="sheet-block">
+                <h3>Virtudes del método</h3>
+                <ul id="modal-virtues"></ul>
+              </div>
+              <div class="sheet-block">
+                <h3>Dificultades históricas</h3>
+                <ul id="modal-difficulties"></ul>
+              </div>
+            </div>
+
+            <div class="sheet-tip">
+              <h3>En esta cámara</h3>
+              <p id="modal-tip"></p>
+            </div>
+          </div>
+
+          <footer class="sheet-footer">
+            <button type="button" id="btn-modal-open-camera" class="btn-brass-dark">
+              Abrir en cámara
+            </button>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Input oculto para subir imagen de respaldo -->
+      <input id="file-upload-input" type="file" accept="image/*" hidden />
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
